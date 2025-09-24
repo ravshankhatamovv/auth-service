@@ -9,10 +9,11 @@ from .base import env
 # https://docs.djangoproject.com/en/dev/ref/settings/#debug
 DEBUG = True
 # https://docs.djangoproject.com/en/dev/ref/settings/#secret-key
-SECRET_KEY = env(
-    "DJANGO_SECRET_KEY",
-    default="npnm9VN8koi4qLdLJi3hMMmfGPDKVHsaK0UPFevkAFejMsP6UJIWdCpQzhUI7GB4",
-)
+# SECRET_KEY = env(
+#     "DJANGO_SECRET_KEY",
+#     default="npnm9VN8koi4qLdLJi3hMMmfGPDKVHsaK0UPFevkAFejMsP6UJIWdCpQzhUI7GB4",
+# )
+SECRET_KEY = "npnm9VN8koi4qLdLJi3hMMmfGPDKVHsaK0UPFevkAFejMsP6UJIWdCpQzhUI7GB4"
 # https://docs.djangoproject.com/en/dev/ref/settings/#allowed-hosts
 ALLOWED_HOSTS = ["localhost", "0.0.0.0", "127.0.0.1"]  # noqa: S104
 

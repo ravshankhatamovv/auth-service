@@ -1,0 +1,54 @@
+volumes:
+  auth_local_postgres_data: {}
+  auth_local_postgres_data_backups: {}
+  auth_local_redis_data: {}
+
+services:
+  django: &django
+    build:
+      context: .
+      dockerfile: ./compose/local/django/Dockerfile
+    image: auth_local_django
+    container_name: auth_local_django
+    depends_on:
+      - auth_postgres
+      - auth_redis
+    volumes:
+      - .:/app:z
+    env_file:
+      - ./.envs/.local/.django
+      - ./.envs/.local/.postgres
+    ports:
+      - '8000:8000'
+    command: /start
+    networks:
+      - clinic_net
+
+  auth_postgres:
+    build:
+      context: .
+      dockerfile: ./compose/production/postgres/Dockerfile
+    image: auth_production_postgres
+    container_name: auth_local_postgres
+    volumes:
+      - auth_local_postgres_data:/var/lib/postgresql/data
+      - auth_local_postgres_data_backups:/backups
+    env_file:
+      - ./.envs/.local/.postgres
+    networks:
+      - clinic_net
+
+
+  auth_redis:
+    image: docker.io/redis:6
+    container_name: auth_local_redis
+
+    volumes:
+      - auth_local_redis_data:/data
+    networks:
+      - clinic_net
+
+
+networks:
+  clinic_net:
+    external: true
